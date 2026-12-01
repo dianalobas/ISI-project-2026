@@ -1,0 +1,13 @@
+# Trzy klastry, jeden zwycięzca — zależności projektu (Python 3.11+)
+
+# Backend / API
+Flask>=3.0,<4
+
+# Analiza danych i uczenie maszynowe
+scikit-learn>=1.4
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+
+# Testy
+pytest>=8.0

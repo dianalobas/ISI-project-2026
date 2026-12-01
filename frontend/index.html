@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pl" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trzy klastry, jeden zwycięzca</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='11' r='6' fill='%232a78d6'/%3E%3Ccircle cx='22' cy='12' r='5' fill='%23eb6834'/%3E%3Ccircle cx='16' cy='23' r='5' fill='%231baf7a'/%3E%3C/svg%3E">
+  <script>
+    // Motyw ustawiany przed wczytaniem stylów, żeby strona nie mignęła na jasno
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-bs-theme", dark ? "dark" : "light");
+    })();
+  </script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="visually-hidden-focusable skip-link" href="#view">Przejdź do treści</a>
+
+  <div class="app">
+    <!-- Menu boczne (na wąskich ekranach wysuwane) -->
+    <aside class="sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="sidebar" aria-label="Menu główne">
+      <div class="sidebar-brand">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="10" cy="11" r="6" class="brand-dot-1"/>
+          <circle cx="22" cy="12" r="5" class="brand-dot-2"/>
+          <circle cx="16" cy="23" r="5" class="brand-dot-3"/>
+        </svg>
+        <div>
+          <div class="brand-title">Trzy klastry</div>
+          <div class="brand-subtitle">jeden zwycięzca</div>
+        </div>
+        <button type="button" class="btn-close d-lg-none ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Zamknij menu"></button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Nawigacja">
+        <div class="nav-section">Analiza</div>
+        <a class="nav-item-link" href="#/dashboard" data-route="dashboard"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span>Dashboard</span></a>
+        <a class="nav-item-link" href="#/dataset" data-route="dataset"><i class="bi bi-database" aria-hidden="true"></i><span>Zbiór danych</span></a>
+        <a class="nav-item-link" href="#/documents" data-route="documents"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span>Dokumenty</span></a>
+
+        <div class="nav-section">Kolejne etapy</div>
+        <span class="nav-item-link is-disabled" aria-disabled="true"><i class="bi bi-diagram-3" aria-hidden="true"></i><span>Algorytmy</span><span class="nav-badge">Etap 2</span></span>
+        <span class="nav-item-link is-disabled" aria-disabled="true"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Porównanie</span><span class="nav-badge">Etap 3</span></span>
+        <span class="nav-item-link is-disabled" aria-disabled="true"><i class="bi bi-activity" aria-hidden="true"></i><span>Stabilność</span><span class="nav-badge">Etap 4</span></span>
+        <span class="nav-item-link is-disabled" aria-disabled="true"><i class="bi bi-clipboard-data" aria-hidden="true"></i><span>Raport</span><span class="nav-badge">Etap 4</span></span>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="status-dot" id="api-status-dot" aria-hidden="true"></span>
+        <span id="api-status-text">Łączenie z serwerem…</span>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Otwórz menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+        <h1 class="topbar-title" id="page-title">Dashboard</h1>
+        <div class="topbar-actions">
+          <a class="dataset-pill" id="active-dataset" href="#/dataset" hidden>
+            <i class="bi bi-database-check" aria-hidden="true"></i>
+            <span id="active-dataset-name"></span>
+          </a>
+          <button class="btn btn-icon" type="button" id="theme-toggle" aria-label="Przełącz motyw jasny / ciemny" title="Przełącz motyw">
+            <i class="bi bi-moon-stars" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="content" id="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Podgląd dokumentu -->
+  <div class="modal fade" id="document-modal" tabindex="-1" aria-labelledby="document-modal-title" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="document-modal-title">Dokument</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body" id="document-modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts"></div>
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
