@@ -1,9 +1,5 @@
-"""Potok przetwarzania: plik ze zbiorem → oczyszczone teksty → macierz TF-IDF.
-
-Najważniejsza funkcja to :func:`process_dataset`. Zwraca obiekt
-:class:`ProcessedData`, który jest wspólnym wejściem dla wszystkich algorytmów
-klasteryzacji (``data.matrix``) oraz źródłem informacji o zbiorze dla interfejsu
-(:func:`summarize`).
+"""
+Potok przetwarzania: plik ze zbiorem → oczyszczone teksty → macierz TF-IDF.
 """
 
 from __future__ import annotations
